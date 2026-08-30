@@ -21,9 +21,9 @@ public class Calculator {
         "7", "8", "9", "x",
         "4", "5", "6", "-",
         "1", "2", "3", "+",
-        "0", ".", "sq/", "="
+        "0", ".", "√", "="
     };
-    String[] rightSymbols = {"/", "x", "-", "+", "="};
+    String[] rightSymbols = {"÷", "x", "-", "+", "="};
     String[] topSymbols = {"AC", "+/-", "%"};
 
     //A+B
@@ -93,25 +93,27 @@ public class Calculator {
                     if (Arrays.asList(rightSymbols).contains(buttonValue)){
                         if (buttonValue == "=") {
                            if (A != null) {
-                                B = displayLabel.getText();
+                                A = checkSqrt(A);
+                                B = checkSqrt(displayLabel.getText());
+
                                 double numA = Double.parseDouble(A);
                                 double numB = Double.parseDouble(B);
 
-                                if (operator == "/") {
+                                if (operator == "÷") {
                                     displayLabel.setText(removeZeroDecimal(numA/numB)); 
                                 }
                                 else if (operator == "x") {
                                     displayLabel.setText(removeZeroDecimal(numA*numB));
                                 }
                                 else if (operator == "-") {
-                                    displayLabel.setText(removeZeroDecimal(numA-numB));                                   
+                                    displayLabel.setText(removeZeroDecimal(numA-numB));                                 
                                 }
                                 else if (operator == "+") {
                                     displayLabel.setText(removeZeroDecimal(numA+numB));
                                 }
                             }
                         }
-                       else if ("/x-+".contains(buttonValue)) {
+                       else if ("÷x-+".contains(buttonValue)) {
                             if (operator == null) {
                                 A = displayLabel.getText();
                                 displayLabel.setText("0");
@@ -143,11 +145,25 @@ public class Calculator {
                             if (!displayLabel.getText().contains(buttonValue))
                                 displayLabel.setText(displayLabel.getText() + buttonValue);
                         }
+                        else if (buttonValue == "√") {
+                            if (displayLabel.getText() != "0") {
+                                displayLabel.setText(displayLabel.getText() + buttonValue);
+                            }
+                            else {
+                                displayLabel.setText(buttonValue);
+                            }
+                        }
                         else if ("0123456789".contains(buttonValue)){
                             if (displayLabel.getText() == "0") {
                                 displayLabel.setText(buttonValue);
                             }
                             else {
+                                if (operator != null && A != null && B != null) {
+                                    A = displayLabel.getText();
+                                    displayLabel.setText(buttonValue);
+                                    B = null;
+                                }
+                                else
                                 displayLabel.setText(displayLabel.getText() + buttonValue);
                             }
                         }
@@ -169,7 +185,15 @@ public class Calculator {
         if (numDisplay % 1 == 0) {
             return Integer.toString((int) numDisplay);
         }
-        return Double.toString(numDisplay);
+        return Double.toString(numDisplay); 
     }
 
+    String checkSqrt(String num) {
+        if (num.contains("√")) {
+            String[] parts = num.split("√");
+            double sqrtNum = Math.sqrt(Double.parseDouble(parts[1]));
+            return Double.toString(sqrtNum);
+        }
+        return num;
+    }
 }
