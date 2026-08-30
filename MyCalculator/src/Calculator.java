@@ -9,14 +9,28 @@ public class Calculator {
     int boardWidth = 360;
     int boardHeight = 540;
 
+    //Color configuration
     Color customLightGray = new Color(212, 212, 210);
     Color customDarkGray = new Color(80, 80, 80);
     Color customOrange = new Color(255, 149, 0);
     Color customBlack = new Color(28, 28, 28);
 
+    //Button Configuration
+    String[] buttonValues = {
+        "AC", "+/-", "%", "/",
+        "7", "8", "9", "x",
+        "4", "5", "6", "-",
+        "1", "2", "3", "+",
+        "0", ".", "sq/", "="
+    };
+    String[] rightSymbols = {"/", "x", "-", "+", "="};
+    String[] topSymbols = {"AC", "+/-", "%"};
+
+    //Window configuration 
     JFrame frame = new JFrame("Calculator");
     JLabel displayLabel = new JLabel();
-    JLabel displayPanel = new JLabel();
+    JPanel displayPanel = new JPanel();
+    JPanel buttonsPanel = new JPanel();
     
     Calculator(){
         frame.setVisible(true);
@@ -37,6 +51,17 @@ public class Calculator {
         displayPanel.add(displayLabel);
         frame.add(displayPanel, BorderLayout.NORTH);
        
+        buttonsPanel.setLayout(new GridLayout(5,4));
+        buttonsPanel.setBackground(customBlack);
+        frame.add(buttonsPanel);
+
+        for (int i = 0; i < buttonValues.length; i++){
+            JButton button = new JButton();
+            String buttonValue = buttonValues[i];
+            button.setFont(new Font("Arial", Font.PLAIN, 35));
+            button.setText(buttonValue);
+            buttonsPanel.add(button);
+        }
 
     }
 
