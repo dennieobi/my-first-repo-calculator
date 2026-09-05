@@ -1,4 +1,3 @@
-
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Arrays;
@@ -17,7 +16,7 @@ public class Calculator {
 
     //Button Configuration
     String[] buttonValues = {
-        "AC", "+/-", "%", "/",
+        "AC", "+/-", "%", "÷",
         "7", "8", "9", "x",
         "4", "5", "6", "-",
         "1", "2", "3", "+",
@@ -101,15 +100,19 @@ public class Calculator {
 
                                 if (operator == "÷") {
                                     displayLabel.setText(removeZeroDecimal(numA/numB)); 
+                                    clearAll();
                                 }
                                 else if (operator == "x") {
                                     displayLabel.setText(removeZeroDecimal(numA*numB));
+                                    clearAll();
                                 }
                                 else if (operator == "-") {
-                                    displayLabel.setText(removeZeroDecimal(numA-numB));                                 
+                                    displayLabel.setText(removeZeroDecimal(numA-numB));
+                                    clearAll();                           
                                 }
                                 else if (operator == "+") {
                                     displayLabel.setText(removeZeroDecimal(numA+numB));
+                                    clearAll();
                                 }
                             }
                         }
@@ -145,12 +148,15 @@ public class Calculator {
                             if (!displayLabel.getText().contains(buttonValue))
                                 displayLabel.setText(displayLabel.getText() + buttonValue);
                         }
-                        else if (buttonValue == "√") {
-                            if (displayLabel.getText() != "0") {
+                        else if (buttonValue == "√") {   //----------------------------------------------- Optimize me? SQR Root
+                            if (displayLabel.getText() == "0") {
+                                displayLabel.setText(buttonValue);
+                            }
+                            else if (displayLabel.getText() != "0" && operator == null) {
                                 displayLabel.setText(displayLabel.getText() + buttonValue);
                             }
-                            else {
-                                displayLabel.setText(buttonValue);
+                            else if (displayLabel.getText() != "0" && operator != null) {
+                                displayLabel.setText(displayLabel.getText() + buttonValue);
                             }
                         }
                         else if ("0123456789".contains(buttonValue)){
@@ -158,12 +164,12 @@ public class Calculator {
                                 displayLabel.setText(buttonValue);
                             }
                             else {
-                                if (operator != null && A != null && B != null) {
+/*                                 if (operator != null && A != null && B != null) {
                                     A = displayLabel.getText();
                                     displayLabel.setText(buttonValue);
                                     B = null;
                                 }
-                                else
+                                else */
                                 displayLabel.setText(displayLabel.getText() + buttonValue);
                             }
                         }
